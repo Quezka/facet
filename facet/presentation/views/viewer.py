@@ -102,15 +102,15 @@ class ViewerPage(Page):
         self._viewport: Viewport | None = None  # made when the first model opens (see below)
 
         self.root.addWidget(self._toolbar())
-        body = QHBoxLayout()
-        body.setSpacing(px(12))
+        from quezka_ui.widgets import Split
+        body = Split("facet-inspector")  # model | inspector: drag the gap (remembered)
         frame = QFrame(objectName="card")
         self._frame_layout = QVBoxLayout(frame)
         self._frame_layout.setContentsMargins(px(2), px(2), px(2), px(2))
-        body.addWidget(frame, 1)
+        body.add(frame, 1)
         self.inspector = self._inspector()
-        body.addWidget(self.inspector)
-        self.root.addLayout(body, 1)
+        body.add(self.inspector, size=px(INSPECTOR_WIDTH + 18))
+        self.root.addWidget(body, 1)
         self.set_loaded(False)
 
     # ---- the 3D view -----------------------------------------------------------------
@@ -187,7 +187,7 @@ class ViewerPage(Page):
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        scroll.setFixedWidth(px(INSPECTOR_WIDTH + 18))
+        scroll.setMinimumWidth(px(INSPECTOR_WIDTH * 3 // 4))  # the user widens it (Split)
         scroll.setWidget(holder)
         return scroll
 
