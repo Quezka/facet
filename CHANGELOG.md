@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.10.0] - 2026-11-30
+
+- **Resizable inspector:** drag the gap between the model and the inspector; Facet remembers the width.
+
 ## [0.9.1] - 2026-11-16
 
 - **Lists and menus open right under their box** when you chose an interface size other than 100% on GNOME (kit 0.15.1).
