@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.10.1] - 2026-11-30
+
+- **Start-up screen:** a card in the app's colour with its icon, version and progress shows while it opens, like Quire's. (Suite kit 0.17.0.)
+
 ## [0.10.0] - 2026-11-30
 
 - **Resizable inspector:** drag the gap between the model and the inspector; Facet remembers the width.
