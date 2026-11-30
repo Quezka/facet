@@ -221,4 +221,5 @@ MESSAGES = {
     "This 3MF file has no mesh in it.": "В файле 3MF нет сетки.",
     "Glass look": "Эффект стекла",
     "Menus, bars and headers blur what's under them.": 'Меню, панели и заголовки размывают то, что под ними.',
+    'A light 3D viewer with exact measuring': 'Лёгкий 3D-просмотрщик с точными измерениями',
 }

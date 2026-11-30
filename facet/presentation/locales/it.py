@@ -221,4 +221,5 @@ MESSAGES = {
     "This 3MF file has no mesh in it.": "Questo file 3MF non contiene una mesh.",
     "Glass look": "Aspetto vetro",
     "Menus, bars and headers blur what's under them.": 'Menu, barre e intestazioni sfocano ciò che sta sotto.',
+    'A light 3D viewer with exact measuring': 'Un visualizzatore 3D leggero con misure esatte',
 }
