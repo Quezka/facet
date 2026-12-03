@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.11.0] - 2026-12-04
+
+- **Facet is now written in Rust.** Same models, same numbers: sizes, volume, surface area, weight, the mesh check, snapping and every measurement give the same results as before. The 3D view runs on Vulkan, DirectX or Metal.
+- Everything is still there: solid, edges and wire views, smooth shading, the section plane, distances, angles and holes, box size, the grid, pictures, previous and next model in the folder, and the sample models.
+- Updates now come through Quay.
+
 ## [0.10.1] - 2026-11-30
 
 - **Start-up screen:** a card in the app's colour with its icon, version and progress shows while it opens, like Quire's. (Suite kit 0.17.0.)

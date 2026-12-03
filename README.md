@@ -3,7 +3,9 @@
 A light 3D model viewer for the desktop (Linux and Windows), built like its siblings
 [Quire](https://github.com/Quezka/quire), [Ligature](https://github.com/Quezka/ligature) and
 [Folio](https://github.com/Quezka/folio). It suits two kinds of model: a figure you want to turn
-around and look at, and a technical part whose sizes you need exactly.
+around and look at, and a technical part whose sizes you need exactly. Since 0.11 the app is written in Rust in
+[suite-rs](https://github.com/Quezka/suite-rs) (`crates/facet`); this repository holds its packaging and releases, and the
+Python version (frozen at 0.10) in `facet/`.
 
 - **Formats:** STL (binary and text), OBJ (+ colours), PLY, 3MF.
 - **Looking:** orbit, pan, zoom to cursor, standard views, perspective or flat view, solid /
