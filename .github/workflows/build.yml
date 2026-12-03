@@ -69,10 +69,14 @@ jobs:
           mkdir -p app dist
           cp suite-rs/target/release/facet.exe app/Facet.exe
           app/Facet.exe --write-icon dist/facet.ico
+          mkdir -p fileicons
+          for svg in packaging/icons/*.svg; do
+            app/Facet.exe --svg-to-ico "$svg" "fileicons/$(basename "${svg%.svg}").ico"
+          done
           "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" \
             "/DAppVersion=$version" "/DPublisher=Quezka" "/DHomepage=https://github.com/Quezka/facet" \
             "/DSourceDir=$(cygpath -w "$PWD/app")" "/DIconFile=$(cygpath -w "$PWD/dist/facet.ico")" \
-            "/DOutputDir=$(cygpath -w "$PWD/dist")" packaging/facet.iss
+            "/DFileIconsDir=$(cygpath -w "$PWD/fileicons")" "/DOutputDir=$(cygpath -w "$PWD/dist")" packaging/facet.iss
       - uses: actions/upload-artifact@v4
         with:
           retention-days: 1
