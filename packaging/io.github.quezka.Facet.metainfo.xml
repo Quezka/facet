@@ -65,6 +65,7 @@
 
   <!-- Newest first. Every released version needs an entry; tests enforce it. -->
   <releases>
+    <release version="0.11.1" date="2026-12-09"/>
     <release version="0.11.0" date="2026-12-04">
       <description><p>Facet is now written in Rust: same models, same measurements.</p></description>
     </release>

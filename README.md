@@ -16,14 +16,20 @@ Python version (frozen at 0.10) in `facet/`.
   mesh check (watertight? flipped faces? separate parts?).
 - Pictures to a file or the clipboard; English, Italian, Russian; large, high-contrast look.
 
-## Run
+## Run from source
 
-```
-pip install -e .
-facet               # or: facet model.stl   /   facet --demo
+Facet is written in Rust. The code lives in [suite-rs](https://github.com/Quezka/suite-rs) (`crates/facet`), with the
+rest of the suite; this repository holds the release builds, which CI makes from the suite-rs commit in
+`suite-rs.ref`, and the frozen Python version in `facet/`, kept only as the reference for file compatibility.
+
+```sh
+git clone https://github.com/Quezka/suite-rs && cd suite-rs
+cargo run --release -p facet -- --demo
+cargo test -p facet
 ```
 
-Needs PySide6 and a working OpenGL 2.1+ driver (software rendering is fine).
+Releases (Linux `.deb`, Windows setup) are on the [releases page](https://github.com/Quezka/facet/releases), or
+install and update Facet with Quay.
 
 ## Keys
 
@@ -36,16 +42,5 @@ Needs PySide6 and a working OpenGL 2.1+ driver (software rendering is fine).
 | Esc | cancel the measurement in progress, then leave the tool |
 | Alt+← / Alt+→ or PgUp / PgDn | previous / next model in the folder |
 | Ctrl+O, Ctrl+Shift+S, Ctrl+Shift+C | open, save picture, copy picture |
-
-## Develop
-
-Python 3.10+, `domain → application → infrastructure + presentation`, wired in
-`facet/bootstrap.py`; `tests/test_architecture.py` enforces the layering. See `CLAUDE.md`.
-
-```
-QT_QPA_PLATFORM=offscreen python -m pytest -q
-python scripts/build.py --deb          # Linux package
-python scripts/build.py --installer    # Windows setup (needs Inno Setup 6)
-```
 
 Free software under the GNU General Public License, version 3 or later.
